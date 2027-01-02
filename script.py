@@ -52,9 +52,9 @@ def main():
             if any("USER CODE BEGIN Includes" in l for l in rawFile):
                 with open("Core/Inc/main.h", "w") as f:
                     for l in rawFile:
-                        f.write(l)
                         if "USER CODE BEGIN Includes" in l:
-                            f.write("#include <app.h>\n")
+                            l += "#include <app.h>\n"
+                        f.write(l)
             else:
                 print('[ERROR] cannnot find "USER CODE BEGIN Includes"')
                 print("インクルードすべき場所を見つけられませんでした")
