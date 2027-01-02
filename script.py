@@ -131,22 +131,6 @@ def main():
                         f.write("    SYMBOLIC)\n")
                         f.write("endif()\n")
                         # fmt: on
-                    if os.path.exists("Core/Src/app.cpp"):
-                        if any("Add user sources here" in l for l in rawFile):
-                            with open("CMakeLists.txt") as f:
-                                rawFile = f.readlines()
-                            with open("CMakeLists.txt", "w") as f:
-                                for l in rawFile:
-                                    if "Add user sources here" in l:
-                                        l += (
-                                            "    ${CMAKE_SOURCE_DIR}/Core/Src/app.cpp\n"
-                                        )
-                                    f.write(l)
-                        else:
-                            print('[ERROR] cannnot find "Add user sources here"')
-                            print(
-                                "ユーザのソースファイルを追加すべき場所を見つけられません"
-                            )
                 else:
                     print(
                         '[ERROR] cannnot find "enable_language". We cannot add the "CXX".'
@@ -159,6 +143,21 @@ def main():
                 print(
                     "Cコンパイラの設定が見つかりません．CXXコンパイラの設定を行いません"
                 )
+        if os.path.exists("Core/Src/app.cpp"):
+            if not any("app.cpp" in l for l in rawFile):
+                if any("Add user sources here" in l for l in rawFile):
+                    print('[INFO] add "app.cpp" to "CMakeLists.txt" ...')
+                    print('"CMakeLists.txt"に"app.cpp"を追加しています．．．')
+                    with open("CMakeLists.txt") as f:
+                        rawFile = f.readlines()
+                    with open("CMakeLists.txt", "w") as f:
+                        for l in rawFile:
+                            if "Add user sources here" in l:
+                                l += "    ${CMAKE_SOURCE_DIR}/Core/Src/app.cpp\n"
+                            f.write(l)
+                else:
+                    print('[ERROR] cannnot find "Add user sources here"')
+                    print("ユーザのソースファイルを追加すべき場所を見つけられません")
 
     # clang-format
     if not os.path.exists(".clang-format"):
