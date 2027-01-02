@@ -8,6 +8,7 @@ def main():
     if not os.path.exists(os.path.basename(os.getcwd()) + ".ioc"):
         print("[ERROR] not in a stm32cube project")
         print("stm32cubeのプロジェクト内ではありません")
+        exit(1)
 
     # .gitignoreの配置
     if not os.path.exists(".gitignore"):
