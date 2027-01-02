@@ -11,8 +11,8 @@ def main():
 
     # .gitignoreの配置
     if not os.path.exists(".gitignore"):
-        print('[INFO] placing ".gitinore" ...')
-        print('".gitinore"を配置しています．．．')
+        print('[INFO] placing ".gitignore" ...')
+        print('".gitignore"を配置しています．．．')
         shutil.copy(os.path.dirname(__file__) + "/templates/.gitignore", ".gitignore")
 
     # .git確認
