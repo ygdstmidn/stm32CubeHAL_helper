@@ -3,8 +3,6 @@ import shutil
 
 
 def main():
-    flag_cmake_enabled = False
-
     if not os.path.exists(os.path.basename(os.getcwd()) + ".ioc"):
         print("[ERROR] not in a stm32cube project")
         print("stm32cubeのプロジェクト内ではありません")
@@ -90,11 +88,7 @@ def main():
                 print("user_setup()を書くべき場所を見つけられませんでした")
 
     # CMakeLists.txtの編集
-    if not os.path.exists("CMakeLists.txt"):
-        print('[INFO] there are no "CMakeLists.txt"')
-        print('"CMakeLists.txt"が見つからないため，設定を行いません．')
-    else:
-        flag_cmake_enabled = True
+    if os.path.exists("CMakeLists.txt"):
         with open("CMakeLists.txt") as f:
             rawFile = f.readlines()
         if not any("enable_language" in l and "CXX" in l for l in rawFile):
@@ -206,7 +200,7 @@ def main():
             print('"Core/Startup"を削除しています．．．')
             shutil.rmtree("Core/Startup")
 
-    if not flag_cmake_enabled:
+    if not os.path.exists("CMakeLists.txt"):
         print()
         print("next step(recommended):")
         print(
