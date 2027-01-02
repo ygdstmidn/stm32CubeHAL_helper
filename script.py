@@ -31,8 +31,8 @@ def main():
         print('[QUESTION] Is it OK to place "app.h" and "app.cpp" and modify "main.*"?')
         print('"app.h"と"app.h"を配置してmainを編集してもよろしいでしょうか？')
         while True:
-            decision = input("[y/n]: ")
-            if decision.lower() in ["y", "n"]:
+            decision = input("[y/n]: ").lower()
+            if decision in ["y", "n"]:
                 break
         if decision == "y":
             print('[INFO] placing "app.h" ...')
@@ -173,8 +173,8 @@ def main():
         print('[QUESTION] Is it OK to place "platformio.ini"?')
         print('"platformio.ini"を配置してもよろしいでしょうか？')
         while True:
-            decision = input("[y/n]: ")
-            if decision.lower() in ["y", "n"]:
+            decision = input("[y/n]: ").lower()
+            if decision in ["y", "n"]:
                 break
         if decision == "y":
             print(
